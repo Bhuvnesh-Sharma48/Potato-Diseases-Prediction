@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Potato Disease Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="bg-image"></div>
+
+<div class="container">
+  <h1>Potato Disease Classifier</h1>
+  <p>Upload a potato leaf image and the model will predict the disease.</p>
+
+  <!-- Drag and Drop Box -->
+  <form method="post" enctype="multipart/form-data" id="uploadForm">
+    <label for="file" class="drop-zone" id="dropZone">
+      <img id="previewImage" class="preview" alt="">
+      <p id="placeholderText">Drag & Drop or Click to Upload Image</p>
+    </label>
+
+    <input type="file" name="file" id="file" accept="image/*" required hidden>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if result %}
+  <div class="result">
+    <h2>Prediction Result</h2>
+    <div class="prediction-container">
+      <div class="prediction-text">
+        <p><strong>Disease:</strong> {{ result['class'] }}</p>
+        <p><strong>Confidence:</strong> {{ result['confidence'] }}%</p>
+      </div>
+      <div class="prediction-image">
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded image">
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <footer>
+    <p>Model input size: 256 × 256 × 3</p>
+  </footer>
+</div>
+
+<script>
+  const fileInput = document.getElementById("file");
+  const dropZone = document.getElementById("dropZone");
+  const previewImage = document.getElementById("previewImage");
+  const placeholderText = document.getElementById("placeholderText");
+
+  // This line was removed: dropZone.addEventListener("click", () => fileInput.click());
+  // The <label> element's "for" attribute already handles clicking.
+
+  fileInput.addEventListener("change", function() {
+    if (this.files && this.files[0]) {
+      previewImage.src = URL.createObjectURL(this.files[0]);
+      previewImage.style.display = "block";
+      placeholderText.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>

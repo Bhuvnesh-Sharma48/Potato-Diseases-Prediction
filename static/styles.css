@@ -1,0 +1,93 @@
+/* Background */
+.bg-image {
+  background: url("https://images.unsplash.com/photo-1580581497986-9436c8dd8f4a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8cGxhbnQlMjBvbiUyMHNvaWx8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500") no-repeat center center fixed;
+  background-size: cover;
+  filter: blur(4px);
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 450px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.drop-zone {
+  border: 2px dashed #0ea5a4;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 12px;
+  cursor: pointer;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.drop-zone:hover {
+  background: #e6f8f8;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+}
+
+button {
+  margin-top: 12px;
+  background: #0ea5a4;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.result {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eefefc;
+}
+
+.prediction-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.prediction-text {
+  text-align: left;
+}
+
+.prediction-image img {
+  max-width: 100px;
+  max-height: 100px;
+  border-radius: 6px;
+  border: 1px solid #0ea5a4;
+}
+
+footer {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #455564;
+}
